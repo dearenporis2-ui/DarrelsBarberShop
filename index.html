@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Darrel’s Barber Shop, Anse Aux Pins</title>
+<meta name="claude:search" content="Concept website for Darrel’s Barber Shop in Anse Aux Pins, Mahé. Visitors pick services, a day and a time, then send a booking request on WhatsApp. Light, clean barbershop landing page with stock photos with sample prices and hours.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--panel:#fff;--line:#dfe2e6;--ink:#15171a;--mute:#5d636b;--accent:#1f4b99;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Manrope,system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1040px;margin:auto;padding:0 20px}
+h1,h2,.brand{font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(2.6rem,9vw,4.5rem)}
+h1 span{display:block}
+h2{font-size:1.9rem;margin-bottom:16px}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px}
+.brand{font-size:1.15rem}
+.hero{display:grid;gap:28px;align-items:center;padding-top:16px;padding-bottom:32px}
+.hero img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:#eceef1}
+#book{max-width:640px}
+@media(min-width:800px){.hero{grid-template-columns:1fr 1fr}.hero img{aspect-ratio:4/5}}
+.hero p{color:var(--mute);max-width:36ch}
+.btn{display:block;text-align:center;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;padding:16px 24px;border-radius:10px}
+.hero .btn{display:inline-block}
+section{padding-top:40px;padding-bottom:24px}
+fieldset{border:0;padding:0;margin:0 0 28px;min-width:0}
+legend{font-weight:700;margin-bottom:10px;padding:0}
+.opt{position:relative;display:block;cursor:pointer}
+.opt input{position:absolute;opacity:0}
+.opt span{display:flex;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:10px;padding:13px 14px;background:var(--panel);transition:.2s}
+.opt input:checked+span{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:#f2f6fd}
+.opt input:focus-visible+span,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#services{display:grid;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input:checked+span{background:var(--ink);color:#fff;box-shadow:none}
+#name{width:100%;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px}
+.ticket{border-top:1px solid var(--line);padding-top:18px}
+.total{display:flex;justify-content:space-between;font-weight:700;margin-bottom:14px}
+#err{color:#b42318;min-height:1.5em;margin:8px 0}
+.note{color:var(--mute);font-size:.9rem}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.photo{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;background:#eceef1}
+
+dl{margin:0}
+dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+dd{margin:0;text-align:right}
+footer{padding-top:32px;padding-bottom:110px}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);transition:transform .25s}
+.bar .btn{max-width:680px;margin:auto}
+.bar.off{transform:translateY(110%);visibility:hidden}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;transition-delay:0s!important;scroll-behavior:auto!important}}
+header{position:relative;z-index:5}
+.burger{display:flex;align-items:center;gap:8px;height:44px;padding:0;border:0;background:none;color:var(--ink);font:700 1rem Manrope,system-ui,sans-serif;cursor:pointer;transition:color .3s .18s}
+.burger[aria-expanded=true]{color:#1f4b99}
+.burger:focus-visible{outline:2px solid var(--accent)}
+.words{display:block;height:1.4em;line-height:1.4em;overflow:hidden;text-align:right}
+.words b{display:block;font:inherit}
+.words>span{display:block;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.burger[aria-expanded=true] .words>span{transform:translateY(-75%)}
+.plus{position:relative;width:16px;height:16px;transition:transform .35s ease-in-out}
+.plus::before,.plus::after{content:"";position:absolute;left:0;top:7px;width:16px;height:2px;background:currentColor}
+.plus::after{transform:rotate(90deg)}
+.burger[aria-expanded=true] .plus{transform:rotate(225deg);transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.layer,nav .extra,nav i{display:none}
+nav{display:flex;gap:28px}
+nav a{text-decoration:none;font-weight:700}
+@media(max-width:699px){
+.brand,.burger{position:relative;z-index:2}
+.layer,nav{display:block;position:fixed;inset:0;z-index:1;visibility:hidden;transform:translateX(100%);transition:transform .32s cubic-bezier(.55,.06,.68,.19),visibility 0s .32s}
+.layer.red{background:#b3262e}
+.layer.blue{background:#1f4b99}
+nav{display:flex;flex-direction:column;gap:4px;padding:96px 28px 32px;overflow-y:auto;background:var(--bg)}
+.burger[aria-expanded=true]~.layer,nav.open{visibility:visible;transform:none;transition:transform .5s cubic-bezier(.16,1,.3,1),visibility 0s}
+.burger[aria-expanded=true]~.blue{transition-delay:.07s,0s}
+nav.open{transition-delay:.15s,0s}
+nav>a{display:flex;justify-content:space-between;align-items:flex-start;overflow:hidden;font-size:clamp(2.6rem,13vw,4rem);font-weight:800;line-height:1.2;letter-spacing:-.03em}
+nav>a span{transform-origin:0 100%;transform:translateY(140%) rotate(10deg);transition:transform .3s}
+nav i{display:block;font:700 .9rem Manrope,sans-serif;letter-spacing:0;color:#b3262e;opacity:0;transition:opacity .2s}
+nav.open>a span{transform:none;transition:transform 1s cubic-bezier(.16,1,.3,1) .25s}
+nav.open>a i{opacity:1;transition:opacity .6s .35s}
+nav.open>a:nth-of-type(2) span{transition-delay:.35s}
+nav.open>a:nth-of-type(3) span{transition-delay:.45s}
+nav .extra{display:flex;gap:24px;margin-top:auto;padding-top:24px;color:#1f4b99;opacity:0;transform:translateY(25px);transition:opacity .2s,transform .2s}
+nav.open .extra{opacity:1;transform:none;transition:opacity .55s .4s,transform .55s .4s}
+body.lock{overflow:hidden}
+}
+@media(min-width:700px){.burger{display:none}}
+.ghost{width:100%;margin-top:12px;padding:15px;font:700 1rem Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-radius:10px;cursor:pointer}
+body.stop{overflow:hidden}
+#dome{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink);overflow:hidden}
+#dome[open]{animation:fade .35s}
+@keyframes fade{from{opacity:0}}
+.stage{position:absolute;inset:0;perspective:1100px;touch-action:none;cursor:grab;user-select:none;overflow:hidden}
+.sphere{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.tile{position:absolute;left:-75px;top:-75px;width:150px;height:150px;padding:0;border:0;border-radius:20px;overflow:hidden;background:#eceef1;backface-visibility:hidden;cursor:pointer}
+.tile img,#big img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.close{position:absolute;z-index:3;right:16px;top:calc(12px + env(safe-area-inset-top,0px));font:700 1rem Manrope,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:10px 18px;cursor:pointer}
+.hint{position:absolute;left:0;right:0;bottom:16px;text-align:center;pointer-events:none;margin:0;color:var(--mute)}
+#big{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;padding:70px 20px;background:#fffffff2}
+#big[hidden]{display:none}
+#big img{width:min(90vw,75vh,640px);height:auto;aspect-ratio:1;border-radius:20px;will-change:transform}
+</style>
+</head>
+<body>
+<header class="wrap"><div class="brand">Darrel’s Barber Shop</div><button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span class="words" aria-hidden="true"><span><b>Menu</b><b>Close</b><b>Menu</b><b>Close</b></span></span><span class="plus" aria-hidden="true"></span></button><div class="layer red" aria-hidden="true"></div><div class="layer blue" aria-hidden="true"></div><nav id="menu" aria-label="Main"><a href="#book"><span>Book</span><i>01</i></a><a href="#work"><span>The work</span><i>02</i></a><a href="#visit"><span>Visit</span><i>03</i></a><div class="extra"><a href="https://wa.me/2482799779" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+2482799779">Call the shop</a></div></nav></header>
+<main>
+<div class="wrap hero">
+<div><h1>Precision. Style. Confidence.</h1>
+<p>Cuts, trims, grooming and eyebrow shape-ups in Anse Aux Pins, Mahé.</p>
+<a class="btn" href="#book">Book your appointment</a></div>
+<img src="https://images.unsplash.com/photo-1675599193990-33d71150902b?fm=jpg&q=70&auto=format&fit=crop&w=1200" alt="Barber chair in a shop with a brick wall">
+</div>
+
+<section class="wrap" id="book">
+<h2>Book your appointment</h2>
+<fieldset><legend>Choose your services</legend><div id="services"></div></fieldset>
+<fieldset><legend>Pick a day</legend><div class="chips" id="days"></div></fieldset>
+<fieldset><legend>Preferred time</legend><div class="chips" id="times"></div></fieldset>
+<fieldset><legend><label for="name">Your name (optional)</label></legend><input id="name" autocomplete="name" maxlength="40"></fieldset>
+<div class="ticket">
+<div class="total"><span>Estimate (sample prices)</span><span id="total">SCR 0</span></div>
+<a class="btn" id="send" target="_blank" rel="noopener" href="https://wa.me/2482799779">Book via WhatsApp</a>
+<p id="err" role="alert"></p>
+<p class="note">This sends a request. Your time is confirmed when the shop replies. If WhatsApp doesn’t open, call <a href="tel:+2482799779">+248 279 9779</a>.</p>
+</div>
+</section>
+
+<section class="wrap" id="work"><h2>The work</h2><div class="photos" id="photos"></div><button class="ghost" id="viewall" type="button">View all photos</button></section>
+
+<section class="wrap" id="visit">
+<h2>Visit the shop</h2>
+<dl>
+<div><dt>Location</dt><dd><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Anse+Aux+Pins+Mahe+Seychelles">Anse Aux Pins, Mahé</a></dd></div>
+<div><dt>Monday to Saturday</dt><dd>9:00 to 18:00 (sample)</dd></div>
+<div><dt>Sunday</dt><dd>Closed (sample)</dd></div>
+<div><dt>Phone and WhatsApp</dt><dd><a href="tel:+2482799779">+248 279 9779</a></dd></div>
+<div><dt>Instagram</dt><dd>Link coming soon</dd></div>
+</dl>
+</section>
+</main>
+<footer class="wrap note">Concept demo for Darrel’s Barber Shop. Stock photos from Unsplash.</footer>
+<dialog id="dome" aria-label="Photo gallery"><div class="stage" id="stage"><div class="sphere" id="sphere"></div></div><p class="hint" id="hint">Drag to look around. Tap a photo to open it.</p><div id="big" hidden><img alt="Enlarged gallery photo"></div><button class="close" id="close" type="button" autofocus>Close</button></dialog>
+<div class="bar" id="bar"><a class="btn" href="#book">Book your appointment</a></div>
+
+<script>
+// Edit these when the client sends the real details
+const SERVICES=[["Haircut",100],["Trim",70],["Grooming (beard and line-up)",80],["Eyebrow shape-up",40]];
+const TIMES=["09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00"];
+// Stock photos from Unsplash. Replace "src" with the shop's own photos
+const PHOTOS=[{label:"Haircut",src:"https://images.unsplash.com/photo-1634480257305-7f4ca3582e6a?fm=jpg&q=70&auto=format&fit=crop&w=700"},{label:"Barber at work",src:"https://images.unsplash.com/photo-1634484144058-fbe30f770ca1?fm=jpg&q=70&auto=format&fit=crop&w=700"}];
+
+const $=id=>document.getElementById(id);
+const opt=(type,name,value,html)=>`<label class="opt"><input type="${type}" name="${name}" value="${value}"><span>${html}</span></label>`;
+const picked=n=>[...document.querySelectorAll(`input[name=${n}]:checked`)].map(i=>i.value);
+const now=()=>{const d=new Date(Date.now()+4*36e5);return{d,hm:d.toISOString().slice(11,16)}}; // Seychelles is UTC+4
+
+$("services").innerHTML=SERVICES.map((s,i)=>opt("checkbox","service",i,`<b>${s[0]}</b><span style="all:unset;white-space:nowrap">SCR ${s[1]}</span>`)).join("");
+PHOTOS.forEach(p=>{const el=new Image();el.className="photo";el.loading="lazy";el.src=p.src;el.alt=p.label;$("photos").append(el)});
+
+function days(){
+  const {d,hm}=now(),out=[];
+  for(let i=0;out.length<6;i++){
+    const x=new Date(d.getTime()+i*864e5);
+    if(x.getUTCDay()===0||(i===0&&hm>=TIMES.at(-1)))continue;
+    const date=x.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});
+    out.push({iso:x.toISOString().slice(0,10),text:i===0?"Today":date,date});
+  }
+  return out;
+}
+const DAYS=days();
+$("days").innerHTML=DAYS.map(x=>opt("radio","day",x.iso,x.text)).join("");
+
+function times(){
+  const {d,hm}=now(),keep=picked("time")[0],today=picked("day")[0]===d.toISOString().slice(0,10);
+  const list=TIMES.filter(t=>!today||t>hm);
+  $("times").innerHTML=list.length?list.map(t=>opt("radio","time",t,t)).join(""):'<span class="note">No times left today. Pick another day.</span>';
+  const same=document.querySelector(`input[name=time][value="${keep}"]`);
+  if(same)same.checked=true;
+}
+
+function update(){
+  const chosen=picked("service").map(i=>SERVICES[i]),day=DAYS.find(x=>x.iso===picked("day")[0]),time=picked("time")[0];
+  const total=chosen.reduce((a,s)=>a+s[1],0),name=$("name").value.trim();
+  $("total").textContent="SCR "+total;
+  const missing=[!chosen.length&&"a service",!day&&"a day",!time&&"a time"].filter(Boolean);
+  const msg=missing.length?"":`Hi Darrel’s Barber Shop, I’d like to book:\n${chosen.map(s=>"- "+s[0]).join("\n")}\nDay: ${day.date}\nTime: ${time}${name?"\nName: "+name:""}`;
+  $("send").href="https://wa.me/2482799779"+(msg?"?text="+encodeURIComponent(msg):"");
+  return missing;
+}
+
+times();update();
+$("book").addEventListener("input",e=>{if(e.target.name==="day")times();$("err").textContent="";update()});
+$("send").addEventListener("click",e=>{
+  times();
+  const m=update();
+  if(m.length){e.preventDefault();$("err").textContent="Choose "+m.join(", ")+" to send your booking."}
+});
+new IntersectionObserver(([e])=>$("bar").classList.toggle("off",e.isIntersecting)).observe($("book"));
+function menu(open){$("burger").setAttribute("aria-expanded",open);$("menu").classList.toggle("open",open);document.body.classList.toggle("lock",open);document.querySelectorAll("main,footer,#bar").forEach(el=>el.inert=open)}
+matchMedia("(min-width:700px)").addEventListener("change",()=>menu(false));
+$("burger").addEventListener("click",()=>menu($("burger").getAttribute("aria-expanded")!=="true"));
+document.addEventListener("click",e=>{if(!e.target.closest("#burger")&&(e.target.closest("#menu a")||!e.target.closest("#menu")))menu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("menu").classList.contains("open")){menu(false);$("burger").focus()}});
+
+// Dome gallery. Add the shop's photos to this list
+const GALLERY=["1675599193990-33d71150902b","1634480257305-7f4ca3582e6a","1634484144058-fbe30f770ca1","1702865272115-5afdbae975af","1672642150228-3fcd5826ec26"].map(id=>`https://images.unsplash.com/photo-${id}?fm=jpg&q=70&auto=format&fit=crop&w=600&h=600`);
+const R=520,dome=$("dome"),stage=$("stage"),sphere=$("sphere"),big=$("big");
+let rx=0,ry=0,vx=0,vy=0,drag=null,moved=false,raf=0,failed=0;
+const calm=matchMedia("(prefers-reduced-motion:reduce)");
+const turn=()=>{rx=Math.max(-20,Math.min(20,rx));sphere.style.transform=`translateZ(${-R}px) rotateX(${rx}deg) rotateY(${ry}deg)`};
+function build(){
+  if(sphere.childElementCount)return;
+  for(let c=0;c<20;c++)for(let r=-2;r<=2;r++){
+    const n=(c*2+r+2)%GALLERY.length,b=document.createElement("button"),img=new Image();
+    b.type="button";b.className="tile";b.setAttribute("aria-label","Open photo "+(n+1));
+    if(r!==0||c>=GALLERY.length)b.tabIndex=-1;
+    b.style.transform=`rotateY(${c*18}deg) rotateX(${-r*18}deg) translateZ(${R}px)`;
+    img.alt="";img.draggable=false;img.src=GALLERY[n];
+    img.onerror=()=>{img.remove();if(++failed===100)$("hint").textContent="Photos couldn’t load. Check your connection and reopen the gallery."};
+    b.append(img);
+    b.onclick=e=>{if((moved&&e.detail)||!b.firstChild)return;zoomIn(b)};
+    b.onfocus=()=>{if(b.matches(":focus-visible")){stage.scrollTo(0,0);rx=r*18;ry=-c*18;turn()}};
+    sphere.append(b);
+  }
+  turn();
+}
+let from=null,closing=false;
+// Where the big photo has to sit to cover the tapped tile exactly
+function onTile(){
+  const a=from.getBoundingClientRect(),z=big.firstChild.getBoundingClientRect(),k=a.width/z.width;
+  return{transform:`translate(${a.left+a.width/2-z.left-z.width/2}px,${a.top+a.height/2-z.top-z.height/2}px) scale(${k},${a.height/z.height})`,borderRadius:20/k+"px"};
+}
+const rest={transform:"none",borderRadius:"20px"},clear="#fff0",solid="#fffffff2";
+const timing=()=>({duration:calm.matches?1:520,easing:"cubic-bezier(.22,1,.36,1)",fill:"both"});
+const reset=()=>{[big,big.firstChild].forEach(el=>el.getAnimations().forEach(a=>a.cancel()));big.hidden=true;if(from)from.style.visibility="";from=null;closing=false};
+async function zoomIn(tile){
+  if(from)return;
+  cancelAnimationFrame(raf);from=tile;
+  const img=big.firstChild,src=tile.firstChild.src;
+  img.style.visibility="hidden";big.style.background=clear;img.src=src;big.hidden=false;
+  await img.decode().catch(()=>{});
+  if(from!==tile)return;
+  img.style.visibility="";big.style.background="";
+  img.animate([onTile(),rest],timing());
+  big.animate([{background:clear},{background:solid}],timing());
+  tile.style.visibility="hidden";
+  const sharp=new Image();sharp.src=src.replace("w=600&h=600","w=1200&h=1200");
+  sharp.decode().then(()=>{if(from===tile&&!closing)img.src=sharp.src}).catch(()=>{});
+}
+function zoomOut(){
+  if(!from||closing)return;
+  closing=true;
+  big.firstChild.getAnimations().forEach(a=>a.cancel());
+  big.animate([{background:solid},{background:clear}],timing());
+  big.firstChild.animate([rest,onTile()],timing()).finished.then(reset).catch(()=>{});
+}
+function glide(){vx*=.94;vy*=.94;ry+=vx;rx+=vy;turn();if(Math.abs(vx)+Math.abs(vy)>.03)raf=requestAnimationFrame(glide)}
+addEventListener("resize",reset);
+stage.addEventListener("pointerdown",e=>{cancelAnimationFrame(raf);drag={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY};moved=false;vx=vy=0});
+addEventListener("pointermove",e=>{
+  if(!drag)return;
+  if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>6)moved=true;
+  vx=(e.clientX-drag.x)*.15;vy=-(e.clientY-drag.y)*.1;ry+=vx;rx+=vy;drag.x=e.clientX;drag.y=e.clientY;turn();
+});
+const drop=()=>{if(drag&&moved&&!calm.matches)glide();drag=null};
+addEventListener("pointerup",drop);addEventListener("pointercancel",drop);
+dome.addEventListener("keydown",e=>{if(from)return;const k={ArrowLeft:[0,18],ArrowRight:[0,-18],ArrowUp:[10,0],ArrowDown:[-10,0]}[e.key];if(k){e.preventDefault();rx+=k[0];ry+=k[1];turn()}});
+$("viewall").onclick=()=>{build();reset();document.body.classList.add("stop");dome.showModal()};
+big.onclick=zoomOut;
+$("close").onclick=()=>from?zoomOut():dome.close();
+dome.addEventListener("cancel",e=>{if(from){e.preventDefault();zoomOut()}});
+dome.addEventListener("close",()=>{document.body.classList.remove("stop");cancelAnimationFrame(raf);drag=null;reset()});
+</script>
+</body>
+</html>
