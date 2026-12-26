@@ -13,16 +13,16 @@ html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Manrope,system-ui,sans-serif}
 a{color:inherit}
 .wrap{max-width:1040px;margin:auto;padding:0 20px}
-h1,h2,.brand{font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0}
+h1,h2{font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0}
 h1{font-size:clamp(2.6rem,9vw,4.5rem)}
 h1 span{display:block}
 h2{font-size:1.9rem;margin-bottom:16px}
-header{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px}
-.brand{font-size:1.15rem}
 .hero{display:grid;gap:28px;align-items:center;padding-top:16px;padding-bottom:32px}
 .hero img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:#eceef1}
 #book{max-width:640px}
-@media(min-width:800px){.hero{grid-template-columns:1fr 1fr}.hero img{aspect-ratio:4/5}}
+@media(min-width:800px){
+.hero{grid-template-columns:1fr 1fr}
+.hero img{aspect-ratio:4/5}}
 .hero p{color:var(--mute);max-width:36ch}
 .btn{display:block;text-align:center;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;padding:16px 24px;border-radius:10px}
 .hero .btn{display:inline-block}
@@ -44,7 +44,6 @@ legend{font-weight:700;margin-bottom:10px;padding:0}
 .note{color:var(--mute);font-size:.9rem}
 .photos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .photo{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;background:#eceef1}
-
 dl{margin:0}
 dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
 dd{margin:0;text-align:right}
@@ -52,47 +51,11 @@ footer{padding-top:32px;padding-bottom:110px}
 .bar{position:fixed;left:0;right:0;bottom:0;padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);transition:transform .25s}
 .bar .btn{max-width:680px;margin:auto}
 .bar.off{transform:translateY(110%);visibility:hidden}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;transition-delay:0s!important;scroll-behavior:auto!important}}
-header{position:relative;z-index:5}
-.burger{display:flex;align-items:center;gap:8px;height:44px;padding:0;border:0;background:none;color:var(--ink);font:700 1rem Manrope,system-ui,sans-serif;cursor:pointer;transition:color .3s .18s}
-.burger[aria-expanded=true]{color:#1f4b99}
-.burger:focus-visible{outline:2px solid var(--accent)}
-.words{display:block;height:1.4em;line-height:1.4em;overflow:hidden;text-align:right}
-.words b{display:block;font:inherit}
-.words>span{display:block;transition:transform .8s cubic-bezier(.16,1,.3,1)}
-.burger[aria-expanded=true] .words>span{transform:translateY(-75%)}
-.plus{position:relative;width:16px;height:16px;transition:transform .35s ease-in-out}
-.plus::before,.plus::after{content:"";position:absolute;left:0;top:7px;width:16px;height:2px;background:currentColor}
-.plus::after{transform:rotate(90deg)}
-.burger[aria-expanded=true] .plus{transform:rotate(225deg);transition:transform .8s cubic-bezier(.16,1,.3,1)}
-.layer,nav .extra,nav i{display:none}
-nav{display:flex;gap:28px}
-nav a{text-decoration:none;font-weight:700}
-@media(max-width:699px){
-.brand,.burger{position:relative;z-index:2}
-.layer,nav{display:block;position:fixed;inset:0;z-index:1;visibility:hidden;transform:translateX(100%);transition:transform .32s cubic-bezier(.55,.06,.68,.19),visibility 0s .32s}
-.layer.red{background:#b3262e}
-.layer.blue{background:#1f4b99}
-nav{display:flex;flex-direction:column;gap:4px;padding:96px 28px 32px;overflow-y:auto;background:var(--bg)}
-.burger[aria-expanded=true]~.layer,nav.open{visibility:visible;transform:none;transition:transform .5s cubic-bezier(.16,1,.3,1),visibility 0s}
-.burger[aria-expanded=true]~.blue{transition-delay:.07s,0s}
-nav.open{transition-delay:.15s,0s}
-nav>a{display:flex;justify-content:space-between;align-items:flex-start;overflow:hidden;font-size:clamp(2.6rem,13vw,4rem);font-weight:800;line-height:1.2;letter-spacing:-.03em}
-nav>a span{transform-origin:0 100%;transform:translateY(140%) rotate(10deg);transition:transform .3s}
-nav i{display:block;font:700 .9rem Manrope,sans-serif;letter-spacing:0;color:#b3262e;opacity:0;transition:opacity .2s}
-nav.open>a span{transform:none;transition:transform 1s cubic-bezier(.16,1,.3,1) .25s}
-nav.open>a i{opacity:1;transition:opacity .6s .35s}
-nav.open>a:nth-of-type(2) span{transition-delay:.35s}
-nav.open>a:nth-of-type(3) span{transition-delay:.45s}
-nav .extra{display:flex;gap:24px;margin-top:auto;padding-top:24px;color:#1f4b99;opacity:0;transform:translateY(25px);transition:opacity .2s,transform .2s}
-nav.open .extra{opacity:1;transform:none;transition:opacity .55s .4s,transform .55s .4s}
-body.lock{overflow:hidden}
-}
-@media(min-width:700px){.burger{display:none}}
+@media(prefers-reduced-motion:reduce){
+*{animation:none!important;transition:none!important;transition-delay:0s!important;scroll-behavior:auto!important}}
 .ghost{width:100%;margin-top:12px;padding:15px;font:700 1rem Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-radius:10px;cursor:pointer}
 body.stop{overflow:hidden}
 #dome{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink);overflow:hidden}
-#dome[open]{animation:fade .35s}
 @keyframes fade{from{opacity:0}}
 .stage{position:absolute;inset:0;perspective:1100px;touch-action:none;cursor:grab;user-select:none;overflow:hidden}
 .sphere{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
@@ -120,51 +83,85 @@ body.stop{overflow:hidden}
 .opt span{transition:border-color .25s,background-color .25s,color .25s,box-shadow .25s,scale .2s}
 #total{display:inline-block}
 .photo{transition:scale .4s cubic-bezier(.16,1,.3,1)}
-@media(hover:hover){.btn:hover{scale:1.02}.opt:hover span{border-color:var(--accent)}.photo:hover{scale:1.03}}
+@media(hover:hover){
+.btn:hover{scale:1.02}
+.opt:hover span{border-color:var(--accent)}
+.photo:hover{scale:1.03}}
+.ic{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;margin-right:8px}
+html{scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+.tile img{animation:fade .5s both}
+#times .opt{animation:fade .35s both}
+
+html{scroll-padding-top:calc(80px + env(safe-area-inset-top,0px))}
+#services{scroll-margin-top:36px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;padding:10px 14px;max-width:1040px;margin:auto}
+.top::before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);right:calc(50% - 50vw);top:calc(-1*env(safe-area-inset-top,0px));bottom:-14px;background:linear-gradient(var(--bg) 35%,#fff0);pointer-events:none}
+.pill,.sheet{background:rgba(250,250,250,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(17,17,17,.12);box-shadow:0 6px 20px rgba(17,17,17,.08)}
+.pill{display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 6px 0 10px;border-radius:999px}
+.mark{display:flex;align-items:center;gap:10px;min-height:44px;color:#111;text-decoration:none;font-weight:600;letter-spacing:-.02em}
+.mark b{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#111;color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-indent:.08em}
+.trigger{position:relative;display:flex;align-items:center;gap:10px;height:38px;padding:0 14px 0 16px;border:1px solid rgba(17,17,17,.14);border-radius:999px;background:#fff;color:#111;font:600 .9rem Manrope,system-ui,sans-serif;cursor:pointer;transition:scale .2s}
+.trigger::after{content:"";position:absolute;inset:-4px}
+.trigger:active{scale:.96}
+.lines{position:relative;width:18px;height:12px}
+.lines i{position:absolute;right:0;height:1.75px;border-radius:2px;background:currentColor;transition:transform .45s cubic-bezier(.22,1,.36,1),width .45s cubic-bezier(.22,1,.36,1),top .45s cubic-bezier(.22,1,.36,1)}
+.lines i:first-child{top:2px;width:18px}
+.lines i:last-child{top:8px;width:11px}
+.trigger[aria-expanded=true] i{top:5px;width:18px;transform:rotate(45deg)}
+.trigger[aria-expanded=true] i:last-child{transform:rotate(-45deg)}
+.trigger:focus-visible,.mark:focus-visible,.sheet a:focus-visible{outline:2px solid #111;outline-offset:2px}
+.sheet{position:absolute;top:calc(100% - 2px);right:14px;width:min(320px,calc(100% - 28px));padding:8px;border-radius:22px;opacity:0;visibility:hidden;transform:translateY(-10px) scale(.98);transform-origin:top right;transition:opacity .25s,transform .45s cubic-bezier(.22,1,.36,1),visibility 0s .45s}
+.sheet.open{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .45s cubic-bezier(.22,1,.36,1),visibility 0s}
+.sheet a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:14px;color:#111;text-decoration:none;font-weight:600;letter-spacing:-.02em}
+.sheet a:hover{background:rgba(17,17,17,.06)}
 </style>
 </head>
 <body>
 <div id="loader" role="status" aria-label="Loading"><strong>Darrel’s Barber Shop</strong><span>Precision. Style. Confidence.</span><div class="track" aria-hidden="true"><i id="progress"></i></div></div>
 <noscript><style>#loader{display:none}</style></noscript>
-<header class="wrap"><div class="brand">Darrel’s Barber Shop</div><button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span class="words" aria-hidden="true"><span><b>Menu</b><b>Close</b><b>Menu</b><b>Close</b></span></span><span class="plus" aria-hidden="true"></span></button><div class="layer red" aria-hidden="true"></div><div class="layer blue" aria-hidden="true"></div><nav id="menu" aria-label="Main"><a href="#book"><span>Book</span><i>01</i></a><a href="#work"><span>The work</span><i>02</i></a><a href="#visit"><span>Visit</span><i>03</i></a><div class="extra"><a href="https://wa.me/2482799779" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+2482799779">Call the shop</a></div></nav></header>
+<header class="top">
+<div class="pill"><a class="mark" href="#top" aria-label="Darrel’s Barber Shop, back to top"><b>DB</b>Darrel’s</a>
+<button class="trigger" id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu<span class="lines" aria-hidden="true"><i></i><i></i></span></button></div>
+<nav class="sheet" id="menu" aria-label="Main"><a href="#book">Book</a><a href="#services">Services</a><a href="#work">Gallery</a><a href="#visit">Location</a></nav>
+</header>
 <main>
 <div class="wrap hero">
 <div><h1>Precision. Style. Confidence.</h1>
 <p>Cuts, trims, grooming and eyebrow shape-ups in Anse Aux Pins, Mahé.</p>
-<a class="btn" href="#book">Book your appointment</a></div>
+<a class="btn" href="#book"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="m9 16 2 2 4-4" /></svg>Book your appointment</a></div>
 <img src="https://images.unsplash.com/photo-1675599193990-33d71150902b?fm=jpg&q=70&auto=format&fit=crop&w=1200" alt="Barber chair in a shop with a brick wall">
 </div>
 
 <section class="wrap" id="book">
 <h2>Book your appointment</h2>
-<fieldset><legend>Choose your services</legend><div id="services"></div></fieldset>
-<fieldset><legend>Pick a day</legend><div class="chips" id="days"></div></fieldset>
-<fieldset><legend>Preferred time</legend><div class="chips" id="times"></div></fieldset>
-<fieldset><legend><label for="name">Your name (optional)</label></legend><input id="name" autocomplete="name" maxlength="40"></fieldset>
+<fieldset><legend><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3" /> <path d="M8.12 8.12 12 12" /> <path d="M20 4 8.12 15.88" /> <circle cx="6" cy="18" r="3" /> <path d="M14.8 14.8 20 20" /></svg>Choose your services</legend><div id="services"></div></fieldset>
+<fieldset><legend><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /></svg>Pick a day</legend><div class="chips" id="days"></div></fieldset>
+<fieldset><legend><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /></svg>Preferred time</legend><div class="chips" id="times"></div></fieldset>
+<fieldset><legend><label for="name"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></svg>Your name (optional)</label></legend><input id="name" autocomplete="name" maxlength="40"></fieldset>
 <div class="ticket">
 <div class="total"><span>Estimate (sample prices)</span><span id="total">SCR 0</span></div>
-<a class="btn" id="send" target="_blank" rel="noopener" href="https://wa.me/2482799779">Book via WhatsApp</a>
+<a class="btn" id="send" target="_blank" rel="noopener" href="https://wa.me/2482799779"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg>Book via WhatsApp</a>
 <p id="err" role="alert"></p>
 <p class="note">This sends a request. Your time is confirmed when the shop replies. If WhatsApp doesn’t open, call <a href="tel:+2482799779">+248 279 9779</a>.</p>
 </div>
 </section>
 
-<section class="wrap" id="work"><h2>The work</h2><div class="photos" id="photos"></div><button class="ghost" id="viewall" type="button">View all photos</button></section>
+<section class="wrap" id="work"><h2>The work</h2><div class="photos" id="photos"></div><button class="ghost" id="viewall" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 22H4a2 2 0 0 1-2-2V6" /> <path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18" /> <circle cx="12" cy="8" r="2" /> <rect width="16" height="16" x="6" y="2" rx="2" /></svg>View all photos</button></section>
 
 <section class="wrap" id="visit">
 <h2>Visit the shop</h2>
 <dl>
-<div><dt>Location</dt><dd><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Anse+Aux+Pins+Mahe+Seychelles">Anse Aux Pins, Mahé</a></dd></div>
-<div><dt>Monday to Saturday</dt><dd>9:00 to 18:00 (sample)</dd></div>
-<div><dt>Sunday</dt><dd>Closed (sample)</dd></div>
-<div><dt>Phone and WhatsApp</dt><dd><a href="tel:+2482799779">+248 279 9779</a></dd></div>
-<div><dt>Instagram</dt><dd>Link coming soon</dd></div>
+<div><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg>Location</dt><dd><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Anse+Aux+Pins+Mahe+Seychelles">Anse Aux Pins, Mahé</a></dd></div>
+<div><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /></svg>Monday to Saturday</dt><dd>9:00 to 18:00 (sample)</dd></div>
+<div><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 4.2A2 2 0 0 0 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 1.82-1.18" /> <path d="M21 15.5V6a2 2 0 0 0-2-2H9.5" /> <path d="M16 2v4" /> <path d="M3 10h7" /> <path d="M21 10h-5.5" /> <path d="m2 2 20 20" /></svg>Sunday</dt><dd>Closed (sample)</dd></div>
+<div><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>Phone and WhatsApp</dt><dd><a href="tel:+2482799779">+248 279 9779</a></dd></div>
+<div><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5" /> <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /> <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /></svg>Instagram</dt><dd>Link coming soon</dd></div>
 </dl>
 </section>
 </main>
 <footer class="wrap note">Concept demo for Darrel’s Barber Shop. Stock photos from Unsplash.</footer>
-<dialog id="dome" aria-label="Photo gallery"><div class="stage" id="stage"><div class="sphere" id="sphere"></div></div><p class="hint" id="hint">Drag to look around. Tap a photo to open it.</p><div id="big" hidden><img alt="Enlarged gallery photo"></div><button class="close" id="close" type="button" autofocus>Close</button></dialog>
-<div class="bar" id="bar"><a class="btn" href="#book">Book your appointment</a></div>
+<dialog id="dome" aria-label="Photo gallery"><div class="stage" id="stage"><div class="sphere" id="sphere"></div></div><p class="hint" id="hint">Drag to look around. Tap a photo to open it.</p><div id="big" hidden><img alt="Enlarged gallery photo"></div><button class="close" id="close" type="button" autofocus><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg>Close</button></dialog>
+<div class="bar" id="bar"><a class="btn" href="#book"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="m9 16 2 2 4-4" /></svg>Book your appointment</a></div>
 
 <script>
 // Edit these when the client sends the real details
@@ -220,8 +217,7 @@ $("send").addEventListener("click",e=>{
   if(m.length){e.preventDefault();$("err").textContent="Choose "+m.join(", ")+" to send your booking."}
 });
 new IntersectionObserver(([e])=>$("bar").classList.toggle("off",e.isIntersecting)).observe($("book"));
-function menu(open){$("burger").setAttribute("aria-expanded",open);$("menu").classList.toggle("open",open);document.body.classList.toggle("lock",open);document.querySelectorAll("main,footer,#bar").forEach(el=>el.inert=open)}
-matchMedia("(min-width:700px)").addEventListener("change",()=>menu(false));
+function menu(open){$("burger").setAttribute("aria-expanded",open);$("menu").classList.toggle("open",open)}
 $("burger").addEventListener("click",()=>menu($("burger").getAttribute("aria-expanded")!=="true"));
 document.addEventListener("click",e=>{if(!e.target.closest("#burger")&&(e.target.closest("#menu a")||!e.target.closest("#menu")))menu(false)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("menu").classList.contains("open")){menu(false);$("burger").focus()}});
@@ -289,10 +285,27 @@ addEventListener("pointermove",e=>{
 const drop=()=>{if(drag&&moved&&!calm.matches)glide();drag=null};
 addEventListener("pointerup",drop);addEventListener("pointercancel",drop);
 dome.addEventListener("keydown",e=>{if(from)return;const k={ArrowLeft:[0,18],ArrowRight:[0,-18],ArrowUp:[10,0],ArrowDown:[-10,0]}[e.key];if(k){e.preventDefault();rx+=k[0];ry+=k[1];turn()}});
-$("viewall").onclick=()=>{build();reset();document.body.classList.add("stop");dome.showModal()};
+// The gallery grows out of the View all button and folds back into it
+let leaving=false;
+function reveal(opening){
+  const b=$("viewall").getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2;
+  const frames=[{clipPath:`circle(0px at ${x}px ${y}px)`,opacity:.4},{clipPath:`circle(${Math.hypot(innerWidth,innerHeight)*1.1}px at ${x}px ${y}px)`,opacity:1}];
+  return dome.animate(opening?frames:frames.reverse(),{duration:calm.matches?1:opening?700:500,easing:"cubic-bezier(.65,0,.35,1)",fill:opening?"backwards":"forwards"});
+}
+$("viewall").onclick=()=>{
+  if(dome.open)return;
+  build();reset();document.body.classList.add("stop");dome.showModal();reveal(true);
+  if(!calm.matches)stage.animate([{transform:"scale(.85)",opacity:0},{transform:"none",opacity:1}],{duration:900,delay:120,easing:"cubic-bezier(.16,1,.3,1)",fill:"backwards"});
+};
+function closeDome(){
+  if(leaving)return;
+  leaving=true;
+  const out=reveal(false);
+  out.finished.then(()=>{dome.close();out.cancel();leaving=false});
+}
 big.onclick=zoomOut;
-$("close").onclick=()=>from?zoomOut():dome.close();
-dome.addEventListener("cancel",e=>{if(from){e.preventDefault();zoomOut()}});
+$("close").onclick=()=>from?zoomOut():closeDome();
+dome.addEventListener("cancel",e=>{e.preventDefault();from?zoomOut():closeDome()});
 dome.addEventListener("close",()=>{document.body.classList.remove("stop");cancelAnimationFrame(raf);drag=null;reset()});
 
 // Loading screen: waits for the fonts and main photo, for 4 seconds at most
