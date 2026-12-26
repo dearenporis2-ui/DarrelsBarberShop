@@ -114,9 +114,12 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top,0px))}
 .sheet.open{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .45s cubic-bezier(.22,1,.36,1),visibility 0s}
 .sheet a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:14px;color:#111;text-decoration:none;font-weight:600;letter-spacing:-.02em}
 .sheet a:hover{background:rgba(17,17,17,.06)}
+/* Background pattern. Raise the two .55 values to fade it more, change 600px to resize it */
+#bg{position:fixed;z-index:-1;left:0;right:0;top:0;height:calc(100lvh + 30vh);pointer-events:none;will-change:transform;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)),url("patternBG.webp") center top/600px repeat}
 </style>
 </head>
 <body>
+<div id="bg" aria-hidden="true"></div>
 <div id="loader" role="status" aria-label="Loading"><strong>Darrel’s Barber Shop</strong><span>Precision. Style. Confidence.</span><div class="track" aria-hidden="true"><i id="progress"></i></div></div>
 <noscript><style>#loader{display:none}</style></noscript>
 <header class="top">
@@ -326,6 +329,17 @@ Promise.all([Promise.race([Promise.all(jobs),wait(4000)]),wait(900)]).then(()=>{
   setTimeout(()=>rises.forEach(el=>seen.observe(el)),300);
 });
 $("book").addEventListener("change",()=>{if(!calm.matches)$("total").animate([{transform:"scale(1.15)"},{transform:"none"}],{duration:300,easing:"ease-out"})});
+
+// Parallax: the pattern travels 30% of the screen height over the whole page
+let queued=false;
+function drift(){
+  queued=false;
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const done=calm.matches||max<=0?0:Math.min(1,Math.max(0,scrollY/max));
+  $("bg").style.transform=`translate3d(0,${-done*innerHeight*.3}px,0)`;
+}
+const queue=()=>{if(!queued){queued=true;requestAnimationFrame(drift)}};
+addEventListener("scroll",queue,{passive:true});addEventListener("resize",queue);drift();
 </script>
 </body>
 </html>
