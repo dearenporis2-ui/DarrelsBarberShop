@@ -116,6 +116,28 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top,0px))}
 .sheet a:hover{background:rgba(17,17,17,.06)}
 /* Background pattern. Raise the two .55 values to fade it more, change 600px to resize it */
 #bg{position:fixed;z-index:-1;left:0;right:0;top:0;height:calc(100lvh + 30vh);pointer-events:none;will-change:transform;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)),url("patternBG.webp") center top/600px repeat}
+.pill{position:relative;width:100%;margin:auto;gap:8px;transition:width .6s cubic-bezier(.22,1,.36,1),background-color .35s,color .35s,box-shadow .35s}
+.top.scrolled .pill{width:min(360px,100%);box-shadow:0 12px 30px rgba(17,17,17,.16)}
+.top.scrolled .sheet{right:max(14px,calc(50% - 180px))}
+.mark{margin-right:auto;min-width:0;color:inherit}
+.mark b{flex:none;transition:background-color .35s,color .35s,rotate .5s cubic-bezier(.22,1,.36,1)}
+.mark:hover b,.mark:active b{rotate:-8deg}
+.name{display:block;white-space:nowrap;overflow:hidden}
+.name.swap{animation:swap .45s cubic-bezier(.22,1,.36,1)}
+@keyframes swap{from{opacity:0;transform:translateY(12px)}}
+.chip{display:flex;align-items:center;height:38px;padding:0 13px;border-radius:999px;background:rgba(17,17,17,.07);color:inherit;font-size:.82rem;font-weight:700;white-space:nowrap;text-decoration:none;animation:pop .4s cubic-bezier(.22,1,.36,1)}
+.chip.ready{background:#111;color:#fff}
+.chip[hidden]{display:none}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}
+.meter{position:absolute;left:24px;right:24px;bottom:-1px;height:2px;border-radius:2px;background:currentColor;transform-origin:left;transform:scaleX(0)}
+.top:has(.sheet.open) .pill{background:#111;color:#fff}
+.top:has(.sheet.open) .mark b{background:#fff;color:#111}
+.pill:has(.ready) .chip{outline:1px solid rgba(255,255,255,.4)}
+.sheet a{justify-content:space-between;transition:background-color .2s,padding .35s cubic-bezier(.22,1,.36,1)}
+.sheet a:hover,.sheet a:active{padding-left:20px}
+.sheet a[aria-current]{background:#111;color:#fff}
+.sheet a[aria-current]::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
+@media(max-width:380px){.pill:has(.chip:not([hidden])) .name{display:none}}
 </style>
 </head>
 <body>
@@ -123,8 +145,9 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top,0px))}
 <div id="loader" role="status" aria-label="Loading"><strong>Darrel’s Barber Shop</strong><span>Precision. Style. Confidence.</span><div class="track" aria-hidden="true"><i id="progress"></i></div></div>
 <noscript><style>#loader{display:none}</style></noscript>
 <header class="top">
-<div class="pill"><a class="mark" href="#top" aria-label="Darrel’s Barber Shop, back to top"><b>DB</b>Darrel’s</a>
-<button class="trigger" id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu<span class="lines" aria-hidden="true"><i></i><i></i></span></button></div>
+<div class="pill"><a class="mark" href="#top" aria-label="Darrel’s Barber Shop, back to top"><b>DB</b><span class="name" id="where">Darrel’s</span></a>
+<a class="chip" id="chip" href="#book" hidden></a>
+<button class="trigger" id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu<span class="lines" aria-hidden="true"><i></i><i></i></span></button><span class="meter" id="meter" aria-hidden="true"></span></div>
 <nav class="sheet" id="menu" aria-label="Main"><a href="#book">Book</a><a href="#services">Services</a><a href="#work">Gallery</a><a href="#visit">Location</a></nav>
 </header>
 <main>
@@ -340,6 +363,31 @@ function drift(){
 }
 const queue=()=>{if(!queued){queued=true;requestAnimationFrame(drift)}};
 addEventListener("scroll",queue,{passive:true});addEventListener("resize",queue);drift();
+
+// Nav states: compact on scroll, current section, progress, and booking shortcut
+const header=document.querySelector(".top"),SECTIONS=[["book","Booking"],["work","Gallery"],["visit","Location"]];
+function navState(){
+  header.classList.toggle("scrolled",scrollY>40);
+  const max=document.documentElement.scrollHeight-innerHeight;
+  $("meter").style.transform=`scaleX(${max>0?Math.min(1,scrollY/max):0})`;
+  let here=SECTIONS.filter(([id])=>$(id).getBoundingClientRect().top<innerHeight*.4).pop();
+  if(max>0&&scrollY>=max-2)here=SECTIONS.at(-1);
+  const label=here?here[1]:"Darrel’s",where=$("where");
+  if(where.textContent!==label){where.textContent=label;where.classList.remove("swap");void where.offsetWidth;where.classList.add("swap")}
+  document.querySelectorAll("#menu a").forEach(a=>a.toggleAttribute("aria-current",!!here&&a.hash==="#"+here[0]));
+}
+function chipState(){
+  const count=picked("service").length,ready=update().length===0,chip=$("chip");
+  chip.hidden=!count;
+  chip.classList.toggle("ready",ready);
+  chip.textContent=(ready?"Send · ":count+" · ")+$("total").textContent;
+  chip.href=ready?$("send").href:"#book";
+  if(ready){chip.target="_blank";chip.rel="noopener"}else chip.removeAttribute("target");
+}
+$("book").addEventListener("input",chipState);
+$("chip").addEventListener("click",()=>{times();chipState()});
+addEventListener("scroll",()=>requestAnimationFrame(navState),{passive:true});
+addEventListener("resize",navState);navState();chipState();
 </script>
 </body>
 </html>
